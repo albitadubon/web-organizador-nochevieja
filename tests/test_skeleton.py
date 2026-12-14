@@ -43,6 +43,7 @@ class TestSkeleton(unittest.TestCase):
         self.assertIn("initializeRoomSync", sync_js)
         self.assertIn("postgres_changes", sync_js)
         self.assertIn("state_key", sql)
+        self.assertIn("grant select, insert, update, delete on table public.room_state to anon", sql.lower())
         self.assertIn("saveSharedValue", sync_js)
 
     def test_shopping_list_and_suggestion_delete_are_wired(self):

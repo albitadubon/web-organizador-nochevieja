@@ -26,6 +26,9 @@ drop policy if exists "Permitir lectura y escritura por sala" on public.room_sta
 create policy "Permitir lectura y escritura por sala"
   on public.room_state for all using (true) with check (true);
 
+-- RLS policies do not grant SQL privileges. Anonymous visitors use Postgres role `anon`.
+grant select, insert, update, delete on table public.room_state to anon;
+
 do $$
 begin
   if not exists (
