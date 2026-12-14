@@ -26,7 +26,7 @@ Un grupo de amigos que organiza un evento de día completo (y noche opcional) y 
 ## Datos y claves
 Las claves van en `.env` (nunca en git) y sus nombres en `.env.example`:
 - `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (también se acepta el nombre antiguo `NEXT_PUBLIC_SUPABASE_ANON_KEY`)
 
 Netlify genera `config.js` durante el build desde estas variables. La clave `anon` es pública para el navegador; nunca debe usarse aquí la clave `service_role`.
 

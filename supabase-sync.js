@@ -16,7 +16,7 @@ export function getRoomCode() {
 }
 
 export function isSupabaseConfigured(env = window.__ENV__ || {}) {
-  return Boolean(env.SUPABASE_URL && env.SUPABASE_ANON_KEY);
+  return Boolean(env.SUPABASE_URL && (env.SUPABASE_PUBLISHABLE_KEY || env.SUPABASE_ANON_KEY));
 }
 
 export function saveSharedValue(key, value) {
@@ -60,7 +60,8 @@ export async function initializeRoomSync() {
   }
   if (!window.supabase?.createClient) throw new Error('No se ha cargado el cliente de Supabase.');
 
-  supabase = window.supabase.createClient(config.SUPABASE_URL, config.SUPABASE_ANON_KEY);
+  const publicKey = config.SUPABASE_PUBLISHABLE_KEY || config.SUPABASE_ANON_KEY;
+  supabase = window.supabase.createClient(config.SUPABASE_URL, publicKey);
   const { data, error } = await supabase.from('room_state').select('state_key,data').eq('room_code', roomCode);
   if (error) throw new Error(`No se pudo cargar la sala: ${error.message}`);
 

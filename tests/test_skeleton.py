@@ -63,6 +63,18 @@ class TestSkeleton(unittest.TestCase):
         self.assertIn("scripts/build-config.py", (ROOT / "netlify.toml").read_text(encoding="utf-8"))
         self.assertIn('"dist"', (ROOT / "netlify.toml").read_text(encoding="utf-8"))
 
+    def test_public_supabase_key_name_is_supported(self):
+        script = (ROOT / "scripts" / "build-config.py").read_text(encoding="utf-8")
+        sync_js = (ROOT / "supabase-sync.js").read_text(encoding="utf-8")
+        self.assertIn("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", script)
+        self.assertIn("SUPABASE_PUBLISHABLE_KEY", sync_js)
+        self.assertIn("SUPABASE_ANON_KEY", sync_js)
+
+    def test_room_link_selects_shared_room(self):
+        sync_js = (ROOT / "supabase-sync.js").read_text(encoding="utf-8")
+        self.assertIn("params.get('sala')", sync_js)
+        self.assertIn("localStorage.setItem(STORAGE_ROOM_KEY, code)", sync_js)
+
     def test_index_has_sleep_counter(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("sleep-counter", html)

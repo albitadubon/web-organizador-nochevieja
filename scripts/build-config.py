@@ -28,10 +28,15 @@ def main():
     env_file = read_env_file(ROOT / ".env")
     config = {
         "SUPABASE_URL": os.environ.get("NEXT_PUBLIC_SUPABASE_URL") or env_file.get("NEXT_PUBLIC_SUPABASE_URL", ""),
-        "SUPABASE_ANON_KEY": os.environ.get("NEXT_PUBLIC_SUPABASE_ANON_KEY") or env_file.get("NEXT_PUBLIC_SUPABASE_ANON_KEY", ""),
+        "SUPABASE_PUBLISHABLE_KEY": (
+            os.environ.get("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY")
+            or env_file.get("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "")
+            or os.environ.get("NEXT_PUBLIC_SUPABASE_ANON_KEY")
+            or env_file.get("NEXT_PUBLIC_SUPABASE_ANON_KEY", "")
+        ),
     }
-    if bool(config["SUPABASE_URL"]) != bool(config["SUPABASE_ANON_KEY"]):
-        raise SystemExit("Configura ambas variables de Supabase: URL y anon key.")
+    if bool(config["SUPABASE_URL"]) != bool(config["SUPABASE_PUBLISHABLE_KEY"]):
+        raise SystemExit("Configura la URL y la clave publishable de Supabase.")
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
     for filename in PUBLISH_FILES:

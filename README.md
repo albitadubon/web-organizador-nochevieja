@@ -8,12 +8,12 @@ Guarda esos valores localmente en `.env` (nunca subas ese archivo):
 
 ```text
 NEXT_PUBLIC_SUPABASE_URL=https://tu-proyecto.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=tu-clave-publica-anon
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=tu-clave-publica
 ```
 
 Ejecuta `python3 scripts/build-config.py`. Se generará la carpeta `dist/` con la web y la configuración del navegador. En Netlify puedes conectar este repositorio para que `netlify.toml` la construya automáticamente, o desplegar manualmente el contenido de `dist/` desde la sección **Deploys** del sitio. Para el despliegue automático, añade las mismas dos variables en **Site configuration → Environment variables** antes de publicar.
 
-El enlace normal usa la sala `NOCHEVIEJA26`. Para organizar salas distintas, se puede compartir una dirección terminada en `?sala=CODIGO`. Cualquier persona con acceso a la app puede editar la sala; no hay inicio de sesión.
+El enlace normal usa la sala `NOCHEVIEJA26`. Comparte la dirección publicada y cualquiera que la tenga puede editar esa sala, sin crear usuario. Para separar grupos, comparte una dirección terminada en `?sala=CODIGO`. La clave publishable es pública; nunca configures una clave `service_role` o `secret` en estas variables.
 
 Este repositorio es el punto de partida de tu proyecto. No trae código de aplicación, sino las instrucciones para que tu agente (Claude Code u OpenCode) trabaje con orden. Sirve para una página HTML, una app de Streamlit en Python u otra cosa.
 
