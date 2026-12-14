@@ -59,6 +59,10 @@ export function saveParticipants(list) {
   } catch (_) {}
 }
 
+export function removeParticipant(list, participantId) {
+  return list.filter((participant) => participant.id !== participantId);
+}
+
 function renderAvatar(p) {
   if (p.photo) {
     return `<img src="${p.photo}" alt="${p.name}" class="w-12 h-12 rounded-full object-cover border border-black/15" />`;
@@ -200,6 +204,10 @@ export function renderParticipantsView(container) {
         </div>
 
         <div class="flex gap-2 pt-2">
+          ${isNew ? '' : `
+          <button type="button" id="p-delete" class="flex-1 py-2.5 rounded-xl border border-red-300 text-red-700 text-xs uppercase font-medium">
+            Eliminar
+          </button>`}
           <button type="button" id="p-cancel" class="flex-1 py-2.5 rounded-xl border border-black/20 text-xs uppercase font-medium">
             Cancelar
           </button>
@@ -231,6 +239,16 @@ export function renderParticipantsView(container) {
     });
 
     document.getElementById('p-cancel').addEventListener('click', showList);
+
+    if (!isNew) {
+      document.getElementById('p-delete').addEventListener('click', () => {
+        if (!window.confirm(`¿Eliminar a ${person.name}?`)) return;
+        const remaining = removeParticipant(list, person.id);
+        list.splice(0, list.length, ...remaining);
+        saveParticipants(list);
+        showList();
+      });
+    }
 
     document.getElementById('participant-form').addEventListener('submit', (e) => {
       e.preventDefault();

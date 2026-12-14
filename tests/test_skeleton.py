@@ -86,6 +86,13 @@ class TestSkeleton(unittest.TestCase):
             self.assertIn(cat, p_js)
         self.assertIn("padelLevel", p_js)
 
+    def test_participant_delete_requires_confirmation_and_saves_shared_list(self):
+        p_js = (ROOT / "participants.js").read_text(encoding="utf-8")
+        self.assertIn('id="p-delete"', p_js)
+        self.assertIn("window.confirm", p_js)
+        self.assertIn("removeParticipant(list, person.id)", p_js)
+        self.assertIn("saveParticipants(list)", p_js)
+
 
 if __name__ == "__main__":
     unittest.main()

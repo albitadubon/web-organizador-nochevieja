@@ -26,10 +26,12 @@ El agente trabaja una fase cada vez y marca las casillas al cerrarla.
 - [x] Pantalla de lista de participantes con avatar (foto o emoji) e indicador de cuándo vienen.
 - [x] Ficha editable al hacer clic: horario (`mañana`/`tarde`/`todo`), dormir (`sí`/`no`), cuentas (`bbq`, `picoteo`, `cena`, `alcohol`, `cervezas y vino`), pádel (`sí`/`no`) y nivel (`bajo`/`medio`/`alto`).
 - [x] Botón para añadir nuevos participantes.
+- [x] Eliminar participantes desde su ficha, con confirmación y sincronización de la lista.
 
 **Pruebas:**
 - Pruebas unitarias de creación/edición y valores por defecto de `ALBITA` y `TETA`.
 - Prueba E2E de añadir y editar un participante.
+- Prueba de eliminación confirmada de un participante.
 
 **Hecho cuando:** se pueden ver, añadir y editar participantes y todas las pruebas pasan.
 
